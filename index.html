@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8">
+  <title>Accounting System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+  <h2>Accounting</h2>
+  <nav>
+    <button>Journal Entry</button>
+    <button>Trial Balance</button>
+    <button>Income Statement</button>
+    <button>Balance Sheet</button>
+    <button id="viewJournal">Journal Report</button> </nav>
+</aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+      <h1>Journal Entry</h1>
+
+      <!-- Entry Form -->
+      <div class="form-card">
+
+        <!-- Header Fields -->
+        <div class="form-header">
+          <div>
+            <label>Date</label>
+            <input type="date" id="date">
+          </div>
+
+          <div>
+            <label>Journal No</label>
+            <input type="text" id="journalNo">
+          </div>
+
+          <div class="full-width">
+            <label>Explanation</label>
+            <input type="text" id="explanation">
+          </div>
+        </div>
+        
+
+        <!-- Table -->
+        <table id="entryTable">
+          <thead>
+            <tr>
+              <th>Account Code</th>
+              <th>Account Name</th>
+              <th>Debit (Dr)</th>
+              <th>Credit (Cr)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" class="account-code"></td>
+              <td><input type="text" class="account-name" readonly></td>
+              <td><input type="number" class="debit"></td>
+              <td><input type="number" class="credit"></td>
+              <td><button class="remove-btn">X</button></td>
+            </tr>
+          </tbody>
+        </table>
+    
+        <!-- Buttons -->
+        <div class="form-actions">
+          <button id="addRow">+ Add Row</button>
+          <button id="saveEntry">Save Entry</button>
+        </div>
+
+        <!-- Error -->
+        <p id="errorMsg" class="error"></p>
+
+      </div>
+
+      <div id="reports" class="form-card" style="margin-top:20px;">
+  <h2>Reports</h2>
+  <div id="reportContent"></div>
+</div>
+<button id="clearData">Clear Data</button>
+
+<div class="form-card" style="margin-top:20px; border-top: 3px solid #27ae60;">
+  <h3>Manage Accounts (إضافة حساب/منتج جديد)</h3>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <input type="text" id="newAccCode" placeholder="Code (e.g. 601)">
+    <input type="text" id="newAccName" placeholder="Account Name">
+    <select id="newAccType">
+      <option value="Asset">Asset</option>
+      <option value="Liability">Liability</option>
+      <option value="Equity">Equity</option>
+      <option value="Revenue">Revenue</option>
+      <option value="Expense">Expense</option>
+    </select>
+    <button id="addAccountBtn" style="background:#27ae60; color:white;">Add Account</button>
+  </div>
+</div>
+    </main>
+</body>
+</html>
